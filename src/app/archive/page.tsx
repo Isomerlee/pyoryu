@@ -43,7 +43,7 @@ export default function ArchivePage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="min-h-screen bg-[#0C1C3C] flex items-center justify-center">
         <div className="text-white text-center space-y-4">
           <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="font-semibold">표류의 흔적들을 불러오는 중...</p>
@@ -54,7 +54,7 @@ export default function ArchivePage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="min-h-screen bg-[#0C1C3C] flex items-center justify-center">
         <div className="text-white text-center space-y-4">
           <p className="text-red-400 font-semibold">데이터를 불러올 수 없습니다</p>
           <p className="text-gray-400 font-medium">{error}</p>
@@ -70,7 +70,7 @@ export default function ArchivePage() {
   }
 
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen bg-[#0C1C3C] flex flex-col items-center justify-center relative overflow-hidden">
       <WaveBackground />
       <FloatingElements />
 
@@ -97,6 +97,10 @@ export default function ArchivePage() {
               <span>{archiveData.total_points}개의 좌표</span>
             </div>
           )}
+
+          <p className="text-gray-400 text-sm font-medium">
+            실시간 성운 시각화 각 점은 한 사람의 선택을 나타냅니다
+          </p>
         </motion.div>
 
         <motion.div
@@ -106,20 +110,10 @@ export default function ArchivePage() {
           className="w-full h-[375px] relative"
         >
           {archiveData?.coordinates && archiveData.coordinates.length > 0 ? (
-            <>
-              <NebulaCanvas
-                coordinates={archiveData.coordinates}
-                className=""
-              />
-
-              {/* Overlay info */}
-              <div className="absolute top-4 left-4 text-gray-400 text-sm font-medium">
-                <div>실시간 성운 시각화</div>
-                <div className="text-xs opacity-75 mt-1">
-                  각 점은 한 사람의 선택을 나타냅니다
-                </div>
-              </div>
-            </>
+            <NebulaCanvas
+              coordinates={archiveData.coordinates}
+              className=""
+            />
           ) : (
             <div className="flex items-center justify-center h-full">
               <div className="text-center text-gray-400">

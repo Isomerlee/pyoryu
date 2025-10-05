@@ -130,7 +130,7 @@ export const surveyData: Survey = {
     },
     {
       id: 'emotion',
-      text: '지금 이 순간 느끼는 감정에 가장 가까운 색은?',
+      text: '지금 이 순간 느끼는 감정에\n가장 가까운 색은?',
       answers: [
         {
           id: 'blue',

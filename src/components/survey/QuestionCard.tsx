@@ -25,7 +25,7 @@ export default function QuestionCard({ question, questionNumber, totalQuestions 
             ease: 'easeInOut'
           }
         }}
-        className="text-lg sm:text-xl lg:text-2xl font-semibold leading-relaxed"
+        className="text-lg sm:text-xl lg:text-2xl font-semibold leading-relaxed whitespace-pre-line"
       >
         {question}
       </motion.h2>

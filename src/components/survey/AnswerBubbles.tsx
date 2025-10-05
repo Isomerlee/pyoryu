@@ -1,5 +1,6 @@
 'use client'
 
+import { useRef, useEffect } from 'react'
 import { Answer } from '@/types'
 
 interface AnswerBubblesProps {
@@ -9,18 +10,50 @@ interface AnswerBubblesProps {
 }
 
 export default function AnswerBubbles({ answers, selectedAnswerId, onSelect }: AnswerBubblesProps) {
+  const scrollContainerRef = useRef<HTMLDivElement>(null)
+  const buttonRefs = useRef<{ [key: string]: HTMLButtonElement | null }>({})
+
+  useEffect(() => {
+    if (selectedAnswerId && scrollContainerRef.current && buttonRefs.current[selectedAnswerId]) {
+      const container = scrollContainerRef.current
+      const button = buttonRefs.current[selectedAnswerId]
+
+      if (button) {
+        const containerWidth = container.offsetWidth
+        const buttonLeft = button.offsetLeft
+        const buttonWidth = button.offsetWidth
+
+        // Calculate scroll position to center the button
+        const scrollPosition = buttonLeft - (containerWidth / 2) + (buttonWidth / 2)
+
+        container.scrollTo({
+          left: scrollPosition,
+          behavior: 'smooth'
+        })
+      }
+    }
+  }, [selectedAnswerId])
+
+  const handleSelect = (answer: Answer) => {
+    onSelect(answer)
+  }
+
   return (
     <div className="w-full relative z-20">
       {/* Horizontal scrollable container */}
-      <div className="overflow-x-auto overflow-y-visible pt-6 pb-4 snap-x snap-mandatory">
-        <div className="flex space-x-6 px-[max(16px,4vw)]">
-          {answers.map((answer) => {
+      <div
+        ref={scrollContainerRef}
+        className="overflow-x-auto overflow-y-visible pt-6 pb-4 snap-x snap-mandatory"
+      >
+        <div className="flex space-x-6 px-[max(16px,4vw)] pr-[max(calc(50vw-140px),16px)]">
+          {answers.map((answer, index) => {
             const isSelected = selectedAnswerId === answer.id
 
             return (
               <button
                 key={answer.id}
-                onClick={() => onSelect(answer)}
+                ref={(el) => { buttonRefs.current[answer.id] = el }}
+                onClick={() => handleSelect(answer)}
                 className={`
                   flex-shrink-0 px-8 py-6 rounded-full border-2 transition-all duration-300
                   w-[min(280px,75vw)] text-center font-semibold snap-center transform

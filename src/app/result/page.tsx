@@ -65,7 +65,7 @@ export default function ResultPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen bg-[#0C1C3C] flex flex-col items-center justify-center relative overflow-hidden">
       <FloatingElements />
 
       <motion.div
@@ -74,14 +74,19 @@ export default function ResultPage() {
         transition={{ duration: 0.8 }}
         className="w-full text-center text-white space-y-8 relative z-10 px-4"
       >
-        <motion.h2
+        <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-2xl sm:text-3xl lg:text-4xl font-semibold"
+          className="space-y-2"
         >
-          당신의 표류의 흔적입니다
-        </motion.h2>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold">
+            당신의 표류의 흔적입니다
+          </h2>
+          <p className="text-gray-400 text-sm font-medium">
+            {coordinates.length}개의 점이 연결되었습니다
+          </p>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
@@ -93,11 +98,6 @@ export default function ResultPage() {
             coordinates={coordinates}
             className=""
           />
-
-          {/* Overlay info */}
-          <div className="absolute top-4 left-4 text-gray-400 text-sm font-medium">
-            {coordinates.length}개의 점이 연결되었습니다
-          </div>
         </motion.div>
 
         <motion.div

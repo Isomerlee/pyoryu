@@ -5,9 +5,31 @@ import { motion } from 'framer-motion'
 import FloatingElements from '@/components/animations/FloatingElements'
 import WaveBackground from '@/components/animations/WaveBackground'
 
+const LetterByLetterReveal = ({ text, delay = 0 }: { text: string; delay?: number }) => {
+  const letters = text.split('')
+
+  return (
+    <span>
+      {letters.map((letter, index) => (
+        <motion.span
+          key={index}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{
+            duration: 0.1,
+            delay: delay + index * 0.05
+          }}
+        >
+          {letter}
+        </motion.span>
+      ))}
+    </span>
+  )
+}
+
 export default function CoverPage() {
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen bg-[#0C1C3C] flex flex-col items-center justify-center relative overflow-hidden">
       <WaveBackground />
       <FloatingElements />
 
@@ -16,20 +38,36 @@ export default function CoverPage() {
           initial={{ opacity: 0, y: 30, scale: 0.8 }}
           animate={{
             opacity: 1,
-            y: 0,
-            scale: 1,
-            rotateZ: [0, 1, -1, 0]
+            y: [0, -5, 3, -2, 0],
+            x: [0, 3, -3, 2, 0],
+            scale: [1, 1.02, 0.98, 1.01, 1],
+            rotateZ: [0, 1, -1, 0.5, -0.5, 0]
           }}
           transition={{
             duration: 1.2,
             delay: 0.2,
+            y: {
+              duration: 4,
+              repeat: Infinity,
+              ease: 'easeInOut'
+            },
+            x: {
+              duration: 3.5,
+              repeat: Infinity,
+              ease: 'easeInOut'
+            },
+            scale: {
+              duration: 5,
+              repeat: Infinity,
+              ease: 'easeInOut'
+            },
             rotateZ: {
               duration: 6,
               repeat: Infinity,
               ease: 'easeInOut'
             }
           }}
-          className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-wider"
+          className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-wider"
         >
           표류
         </motion.h1>
@@ -44,7 +82,6 @@ export default function CoverPage() {
             animate={{
               y: [0, -8, 0],
               scale: [1, 1.02, 1],
-              opacity: [0.8, 1, 0.8],
             }}
             transition={{
               duration: 3,
@@ -53,7 +90,7 @@ export default function CoverPage() {
             }}
             className="text-white text-sm sm:text-base lg:text-lg font-medium"
           >
-            당신만의 표류의 흔적을 남겨보세요
+            <LetterByLetterReveal text="당신만의 표류의 흔적을 남겨보세요" delay={1.2} />
           </motion.p>
           <p className="text-gray-400 text-sm font-medium">
             Artist: HELI
