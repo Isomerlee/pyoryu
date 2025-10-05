@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 
 export default function IntroPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col items-center justify-center">
+    <div className="min-h-screen bg-black flex flex-col items-center justify-center">
       <div className="w-full text-center text-white space-y-8 px-4">
         <div className="space-y-6">
           <motion.h2
@@ -23,10 +23,10 @@ export default function IntroPage() {
                 ease: 'easeInOut'
               }
             }}
-            className="text-3xl font-light"
-          >표류 프로젝트에 오신 것을 환영합니다</motion.h2>
+            className="text-3xl font-semibold"
+          >표류 프로젝트에<br />오신 것을 환영합니다</motion.h2>
 
-          <div className="text-slate-300 space-y-4 text-base leading-relaxed">
+          <div className="text-white space-y-4 text-base leading-relaxed font-medium">
             <p>
               이곳에서 당신은 몇 개의 질문에 답하게 됩니다.
             </p>
@@ -41,7 +41,7 @@ export default function IntroPage() {
 
         <Link
           href="/survey"
-          className="inline-block bg-blue-600/20 hover:bg-blue-600/30 border border-blue-400/30 px-8 py-3 rounded-full text-blue-200 transition-all duration-300 hover:scale-105"
+          className="inline-block bg-white/10 hover:bg-white/20 border border-white/30 px-8 py-3 rounded-full text-white font-semibold transition-all duration-300 hover:scale-105"
         >
           시작하기 →
         </Link>

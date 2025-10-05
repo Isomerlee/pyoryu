@@ -87,3 +87,4 @@ responses (id, user_session, survey_id, answers, coordinates, created_at)
 - Touch-friendly button sizes and scrolling
 - Canvas animations optimized for mobile performance
 - Horizontal scroll for answer bubbles on small screens
+- 코드의 변경 사항이 있을 때마다 커밋을 해줘

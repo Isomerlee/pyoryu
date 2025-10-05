@@ -18,9 +18,9 @@ export default function WaveBackground() {
         }}
         style={{
           backgroundImage: `
-            radial-gradient(circle at 20% 80%, rgba(100, 116, 139, 0.2) 0%, transparent 50%),
-            radial-gradient(circle at 80% 20%, rgba(148, 163, 184, 0.15) 0%, transparent 50%),
-            radial-gradient(circle at 40% 40%, rgba(71, 85, 105, 0.1) 0%, transparent 50%)
+            radial-gradient(circle at 20% 80%, rgba(150, 150, 150, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(180, 180, 180, 0.08) 0%, transparent 50%),
+            radial-gradient(circle at 40% 40%, rgba(120, 120, 120, 0.06) 0%, transparent 50%)
           `,
           backgroundSize: '200% 200%',
         }}
@@ -38,8 +38,8 @@ export default function WaveBackground() {
         }}
         style={{
           backgroundImage: `
-            linear-gradient(45deg, transparent 40%, rgba(100, 116, 139, 0.08) 50%, transparent 60%),
-            linear-gradient(-45deg, transparent 40%, rgba(148, 163, 184, 0.06) 50%, transparent 60%)
+            linear-gradient(45deg, transparent 40%, rgba(150, 150, 150, 0.05) 50%, transparent 60%),
+            linear-gradient(-45deg, transparent 40%, rgba(180, 180, 180, 0.04) 50%, transparent 60%)
           `,
           backgroundSize: '400% 400%',
         }}

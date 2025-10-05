@@ -65,7 +65,7 @@ export default function ResultPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-hidden">
       <FloatingElements />
 
       <motion.div
@@ -78,7 +78,7 @@ export default function ResultPage() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-2xl sm:text-3xl lg:text-4xl font-light"
+          className="text-2xl sm:text-3xl lg:text-4xl font-semibold"
         >
           당신의 표류의 흔적입니다
         </motion.h2>
@@ -95,7 +95,7 @@ export default function ResultPage() {
           />
 
           {/* Overlay info */}
-          <div className="absolute top-4 left-4 text-slate-400 text-sm">
+          <div className="absolute top-4 left-4 text-gray-400 text-sm font-medium">
             {coordinates.length}개의 점이 연결되었습니다
           </div>
         </motion.div>
@@ -108,14 +108,14 @@ export default function ResultPage() {
         >
           <button
             onClick={handleSaveTrace}
-            className="block w-full bg-green-600/20 hover:bg-green-600/30 border border-green-400/30 px-6 py-3 rounded-full text-green-200 transition-all duration-300 hover:scale-105"
+            className="block w-full bg-white/10 hover:bg-white/20 border border-white/30 px-6 py-3 rounded-full text-white font-semibold transition-all duration-300 hover:scale-105"
           >
             나의 흔적 저장하기
           </button>
 
           <Link
             href="/archive"
-            className="block w-full bg-blue-600/20 hover:bg-blue-600/30 border border-blue-400/30 px-6 py-3 rounded-full text-blue-200 transition-all duration-300 hover:scale-105"
+            className="block w-full bg-white/10 hover:bg-white/20 border border-white/30 px-6 py-3 rounded-full text-white font-semibold transition-all duration-300 hover:scale-105"
           >
             다른 이들의 흔적 보기
           </Link>

@@ -43,10 +43,10 @@ export default function ArchivePage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center">
+      <div className="min-h-screen bg-black flex items-center justify-center">
         <div className="text-white text-center space-y-4">
-          <div className="w-8 h-8 border-2 border-blue-400 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p>표류의 흔적들을 불러오는 중...</p>
+          <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="font-semibold">표류의 흔적들을 불러오는 중...</p>
         </div>
       </div>
     )
@@ -54,13 +54,13 @@ export default function ArchivePage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center">
+      <div className="min-h-screen bg-black flex items-center justify-center">
         <div className="text-white text-center space-y-4">
-          <p className="text-red-400">데이터를 불러올 수 없습니다</p>
-          <p className="text-slate-400">{error}</p>
+          <p className="text-red-400 font-semibold">데이터를 불러올 수 없습니다</p>
+          <p className="text-gray-400 font-medium">{error}</p>
           <button
             onClick={() => window.location.reload()}
-            className="px-4 py-2 bg-blue-600/20 border border-blue-400/30 rounded-full hover:bg-blue-600/30 transition-colors"
+            className="px-4 py-2 bg-white/10 border border-white/30 rounded-full hover:bg-white/20 transition-colors font-semibold"
           >
             다시 시도
           </button>
@@ -70,7 +70,7 @@ export default function ArchivePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-hidden">
       <WaveBackground />
       <FloatingElements />
 
@@ -86,13 +86,13 @@ export default function ArchivePage() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="space-y-4"
         >
-          <h2 className="text-3xl font-light">표류 아카이브</h2>
-          <p className="text-slate-300 text-base">
+          <h2 className="text-3xl font-semibold">표류 아카이브</h2>
+          <p className="text-white text-base font-medium">
             모든 방문자들이 남긴 표류의 흔적입니다
           </p>
 
           {archiveData && (
-            <div className="flex justify-center space-x-8 text-sm text-slate-400">
+            <div className="flex justify-center space-x-8 text-sm text-gray-400 font-medium">
               <span>{archiveData.total_responses}명의 참여자</span>
               <span>{archiveData.total_points}개의 좌표</span>
             </div>
@@ -113,7 +113,7 @@ export default function ArchivePage() {
               />
 
               {/* Overlay info */}
-              <div className="absolute top-4 left-4 text-slate-400 text-sm">
+              <div className="absolute top-4 left-4 text-gray-400 text-sm font-medium">
                 <div>실시간 성운 시각화</div>
                 <div className="text-xs opacity-75 mt-1">
                   각 점은 한 사람의 선택을 나타냅니다
@@ -122,9 +122,9 @@ export default function ArchivePage() {
             </>
           ) : (
             <div className="flex items-center justify-center h-full">
-              <div className="text-center text-slate-400">
-                <p className="text-lg mb-2">아직 데이터가 없습니다</p>
-                <p className="text-sm">첫 번째 참여자가 되어보세요</p>
+              <div className="text-center text-gray-400">
+                <p className="text-lg mb-2 font-semibold">아직 데이터가 없습니다</p>
+                <p className="text-sm font-medium">첫 번째 참여자가 되어보세요</p>
               </div>
             </div>
           )}
@@ -140,7 +140,7 @@ export default function ArchivePage() {
               reset()
               router.push('/')
             }}
-            className="inline-block px-6 py-3 bg-blue-600/20 hover:bg-blue-600/30 border border-blue-400/30 rounded-full text-blue-200 transition-all duration-300 hover:scale-105"
+            className="inline-block px-6 py-3 bg-white/10 hover:bg-white/20 border border-white/30 rounded-full text-white font-semibold transition-all duration-300 hover:scale-105"
           >
             ← 처음으로 돌아가기
           </button>

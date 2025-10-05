@@ -7,7 +7,7 @@ import WaveBackground from '@/components/animations/WaveBackground'
 
 export default function CoverPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-hidden">
       <WaveBackground />
       <FloatingElements />
 
@@ -29,7 +29,7 @@ export default function CoverPage() {
               ease: 'easeInOut'
             }
           }}
-          className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-wider"
+          className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-wider"
         >
           표류
         </motion.h1>
@@ -51,11 +51,11 @@ export default function CoverPage() {
               repeat: Infinity,
               ease: 'easeInOut',
             }}
-            className="text-slate-300 text-sm sm:text-base lg:text-lg font-light"
+            className="text-white text-sm sm:text-base lg:text-lg font-medium"
           >
             당신만의 표류의 흔적을 남겨보세요
           </motion.p>
-          <p className="text-slate-400 text-sm">
+          <p className="text-gray-400 text-sm font-medium">
             Artist: HELI
           </p>
         </motion.div>
@@ -67,7 +67,7 @@ export default function CoverPage() {
         >
           <Link
             href="/intro"
-            className="inline-block bg-blue-600/20 hover:bg-blue-600/30 border border-blue-400/30 px-8 py-3 rounded-full text-blue-200 transition-all duration-300 hover:scale-105"
+            className="inline-block bg-white/10 hover:bg-white/20 border border-white/30 px-8 py-3 rounded-full text-white font-semibold transition-all duration-300 hover:scale-105"
           >
             입장하기 →
           </Link>

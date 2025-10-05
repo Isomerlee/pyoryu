@@ -23,11 +23,11 @@ export default function AnswerBubbles({ answers, selectedAnswerId, onSelect }: A
                 onClick={() => onSelect(answer)}
                 className={`
                   flex-shrink-0 px-8 py-6 rounded-full border-2 transition-all duration-300
-                  w-[min(280px,75vw)] text-center font-medium snap-center transform
+                  w-[min(280px,75vw)] text-center font-semibold snap-center transform
                   ${
                     isSelected
-                      ? 'bg-blue-600/30 border-blue-400 text-blue-200 scale-105'
-                      : 'bg-slate-800/50 border-slate-600/50 text-slate-300 hover:bg-slate-700/50 hover:border-slate-500/50'
+                      ? 'bg-white/20 border-white text-white scale-105'
+                      : 'bg-gray-800/50 border-gray-600/50 text-gray-300 hover:bg-gray-700/50 hover:border-gray-500/50'
                   }
                   active:scale-95
                 `}
@@ -40,7 +40,7 @@ export default function AnswerBubbles({ answers, selectedAnswerId, onSelect }: A
       </div>
 
       {/* Selection hint */}
-      <div className="text-center text-slate-500 text-sm mt-2">
+      <div className="text-center text-gray-400 text-sm mt-2 font-medium">
         {selectedAnswerId ? '선택됨 • 아래 버튼을 눌러 계속하세요' : '답변을 선택해주세요'}
       </div>
     </div>

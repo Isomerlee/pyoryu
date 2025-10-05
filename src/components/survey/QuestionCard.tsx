@@ -25,15 +25,15 @@ export default function QuestionCard({ question, questionNumber, totalQuestions 
             ease: 'easeInOut'
           }
         }}
-        className="text-lg sm:text-xl lg:text-2xl font-light leading-relaxed"
+        className="text-lg sm:text-xl lg:text-2xl font-semibold leading-relaxed"
       >
         {question}
       </motion.h2>
 
       {/* Progress indicator */}
-      <div className="w-full bg-slate-700/30 rounded-full h-1">
+      <div className="w-full bg-gray-700/30 rounded-full h-1">
         <div
-          className="bg-blue-400 h-1 rounded-full transition-all duration-500"
+          className="bg-white h-1 rounded-full transition-all duration-500"
           style={{ width: `${(questionNumber / totalQuestions) * 100}%` }}
         />
       </div>

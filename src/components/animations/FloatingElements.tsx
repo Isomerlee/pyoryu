@@ -31,7 +31,7 @@ export default function FloatingElements() {
       {elements.map((element) => (
         <motion.div
           key={element.id}
-          className="absolute rounded-full bg-gradient-to-br from-blue-400/10 to-purple-400/10"
+          className="absolute rounded-full bg-gradient-to-br from-white/5 to-gray-400/5"
           style={{
             width: element.size,
             height: element.size,
