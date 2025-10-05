@@ -35,3 +35,35 @@ body {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
 }
+
+/* Border animation for running light effect */
+@keyframes border-run {
+  0% {
+    clip-path: polygon(0 0, 0 0, 0 0, 0 0);
+  }
+  25% {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  }
+  50% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  75% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+.border-animation {
+  position: relative;
+}
+
+.border-animation::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid white;
+  pointer-events: none;
+  animation: border-run 0.6s ease-out forwards;
+}

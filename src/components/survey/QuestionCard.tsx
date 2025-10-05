@@ -32,9 +32,11 @@ export default function QuestionCard({ question, questionNumber, totalQuestions 
 
       {/* Progress indicator */}
       <div className="w-full bg-gray-700/30 rounded-full h-1">
-        <div
-          className="bg-white h-1 rounded-full transition-all duration-500"
-          style={{ width: `${(questionNumber / totalQuestions) * 100}%` }}
+        <motion.div
+          initial={{ width: 0 }}
+          animate={{ width: `${(questionNumber / totalQuestions) * 100}%` }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="bg-white h-1 rounded-full"
         />
       </div>
     </div>

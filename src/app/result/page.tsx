@@ -99,13 +99,15 @@ export default function ResultPage() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="w-full h-[min(375px,80vw)] relative"
+          className="w-full max-w-md mx-auto relative"
         >
-          <div className={`relative transition-all duration-300 ${showBorder ? 'ring-4 ring-white' : ''}`}>
-            <CanvasGraph
-              coordinates={coordinates}
-              className=""
-            />
+          <div className="relative aspect-square">
+            <div className={`absolute inset-0 ${showBorder ? 'border-animation' : ''}`}>
+              <CanvasGraph
+                coordinates={coordinates}
+                className=""
+              />
+            </div>
           </div>
         </motion.div>
 
