@@ -45,8 +45,20 @@ export default function ArchivePage() {
     return (
       <div className="min-h-screen bg-[#0C1C3C] flex items-center justify-center">
         <div className="text-white text-center space-y-4">
-          <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="font-semibold">표류의 흔적들을 불러오는 중...</p>
+          <motion.p
+            animate={{
+              y: [0, -8, 0],
+              scale: [1, 1.05, 1],
+            }}
+            transition={{
+              duration: 2,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+            className="font-semibold text-lg"
+          >
+            표류의 흔적들을 불러오는 중...
+          </motion.p>
         </div>
       </div>
     )
@@ -99,7 +111,7 @@ export default function ArchivePage() {
           )}
 
           <p className="text-gray-400 text-sm font-medium">
-            실시간 성운 시각화 각 점은 한 사람의 선택을 나타냅니다
+            실시간 성운 시각화 각 점은<br />한 사람의 선택을 나타냅니다
           </p>
         </motion.div>
 

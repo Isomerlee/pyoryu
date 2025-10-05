@@ -35,7 +35,12 @@ export default function AnswerBubbles({ answers, selectedAnswerId, onSelect }: A
   }, [selectedAnswerId])
 
   const handleSelect = (answer: Answer) => {
-    onSelect(answer)
+    // Toggle selection - if same answer is clicked, deselect it
+    if (selectedAnswerId === answer.id) {
+      onSelect(null as any)
+    } else {
+      onSelect(answer)
+    }
   }
 
   return (
@@ -43,9 +48,13 @@ export default function AnswerBubbles({ answers, selectedAnswerId, onSelect }: A
       {/* Horizontal scrollable container */}
       <div
         ref={scrollContainerRef}
-        className="overflow-x-auto overflow-y-visible pt-6 pb-4 snap-x snap-mandatory"
+        className="overflow-x-auto overflow-y-visible pt-6 pb-4 snap-x snap-mandatory scrollbar-hide"
+        style={{
+          scrollbarWidth: 'none',
+          msOverflowStyle: 'none'
+        }}
       >
-        <div className="flex space-x-6 px-[max(16px,4vw)] pr-[max(calc(50vw-140px),16px)]">
+        <div className="flex space-x-6 pl-[max(16px,4vw)] pr-[calc(50vw+16px)]">
           {answers.map((answer, index) => {
             const isSelected = selectedAnswerId === answer.id
 
@@ -70,11 +79,6 @@ export default function AnswerBubbles({ answers, selectedAnswerId, onSelect }: A
             )
           })}
         </div>
-      </div>
-
-      {/* Selection hint */}
-      <div className="text-center text-gray-400 text-sm mt-2 font-medium">
-        {selectedAnswerId ? '선택됨 • 아래 버튼을 눌러 계속하세요' : '답변을 선택해주세요'}
       </div>
     </div>
   )

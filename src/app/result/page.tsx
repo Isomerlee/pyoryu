@@ -12,6 +12,7 @@ export default function ResultPage() {
   const router = useRouter()
   const { coordinates, responses, isComplete } = useSurveyStore()
   const [isSaved, setIsSaved] = useState(false)
+  const [showBorder, setShowBorder] = useState(false)
 
   useEffect(() => {
     // Redirect to survey if not completed
@@ -54,6 +55,12 @@ export default function ResultPage() {
   }
 
   const handleSaveTrace = () => {
+    // Show border flash effect
+    setShowBorder(true)
+    setTimeout(() => {
+      setShowBorder(false)
+    }, 800)
+
     // TODO: Implement canvas to image conversion
     const canvas = document.querySelector('canvas')
     if (canvas) {
@@ -94,10 +101,12 @@ export default function ResultPage() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="w-full h-[min(375px,80vw)] relative"
         >
-          <CanvasGraph
-            coordinates={coordinates}
-            className=""
-          />
+          <div className={`relative transition-all duration-300 ${showBorder ? 'ring-4 ring-white' : ''}`}>
+            <CanvasGraph
+              coordinates={coordinates}
+              className=""
+            />
+          </div>
         </motion.div>
 
         <motion.div

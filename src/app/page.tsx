@@ -34,43 +34,112 @@ export default function CoverPage() {
       <FloatingElements />
 
       <div className="w-full text-center text-white space-y-8 relative z-10 px-4">
-        <motion.h1
-          initial={{ opacity: 0, y: 30, scale: 0.8 }}
-          animate={{
-            opacity: 1,
-            y: [0, -5, 3, -2, 0],
-            x: [0, 3, -3, 2, 0],
-            scale: [1, 1.02, 0.98, 1.01, 1],
-            rotateZ: [0, 1, -1, 0.5, -0.5, 0]
-          }}
-          transition={{
-            duration: 1.2,
-            delay: 0.2,
-            y: {
-              duration: 4,
-              repeat: Infinity,
-              ease: 'easeInOut'
-            },
-            x: {
-              duration: 3.5,
-              repeat: Infinity,
-              ease: 'easeInOut'
-            },
-            scale: {
-              duration: 5,
-              repeat: Infinity,
-              ease: 'easeInOut'
-            },
-            rotateZ: {
-              duration: 6,
-              repeat: Infinity,
-              ease: 'easeInOut'
-            }
-          }}
-          className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-wider"
-        >
-          표류
-        </motion.h1>
+        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-wider inline-flex">
+          <motion.span
+            initial={{ opacity: 0, y: 30 }}
+            animate={{
+              opacity: 1,
+              y: [0, -8, 5, -3, 0],
+              x: [0, -4, 2, -1, 0],
+              rotateX: [0, 10, -5, 3, 0],
+              rotateY: [0, -8, 4, -2, 0],
+              rotateZ: [0, 3, -2, 1, 0],
+            }}
+            transition={{
+              opacity: { duration: 0.8, delay: 0.2 },
+              y: { duration: 1.2, delay: 0.2 },
+              y: {
+                duration: 4.5,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: 0.8
+              },
+              x: {
+                duration: 3.8,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: 0.8
+              },
+              rotateX: {
+                duration: 5.2,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: 0.8
+              },
+              rotateY: {
+                duration: 4.8,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: 0.8
+              },
+              rotateZ: {
+                duration: 6.5,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: 0.8
+              }
+            }}
+            style={{
+              display: 'inline-block',
+              transformStyle: 'preserve-3d',
+              perspective: '1000px'
+            }}
+          >
+            표
+          </motion.span>
+          <motion.span
+            initial={{ opacity: 0, y: 30 }}
+            animate={{
+              opacity: 1,
+              y: [0, 6, -7, 4, 0],
+              x: [0, 3, -4, 2, 0],
+              rotateX: [0, -8, 6, -3, 0],
+              rotateY: [0, 10, -6, 3, 0],
+              rotateZ: [0, -4, 3, -1, 0],
+            }}
+            transition={{
+              opacity: { duration: 0.8, delay: 0.3 },
+              y: { duration: 1.2, delay: 0.3 },
+              y: {
+                duration: 5.0,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: 0.9
+              },
+              x: {
+                duration: 4.2,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: 0.9
+              },
+              rotateX: {
+                duration: 4.5,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: 0.9
+              },
+              rotateY: {
+                duration: 5.5,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: 0.9
+              },
+              rotateZ: {
+                duration: 6.0,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: 0.9
+              }
+            }}
+            style={{
+              display: 'inline-block',
+              transformStyle: 'preserve-3d',
+              perspective: '1000px'
+            }}
+          >
+            류
+          </motion.span>
+        </h1>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -78,20 +147,9 @@ export default function CoverPage() {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="space-y-4"
         >
-          <motion.p
-            animate={{
-              y: [0, -8, 0],
-              scale: [1, 1.02, 1],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-            className="text-white text-sm sm:text-base lg:text-lg font-medium"
-          >
+          <p className="text-white text-sm sm:text-base lg:text-lg font-medium">
             <LetterByLetterReveal text="당신만의 표류의 흔적을 남겨보세요" delay={1.2} />
-          </motion.p>
+          </p>
           <p className="text-gray-400 text-sm font-medium">
             Artist: HELI
           </p>
