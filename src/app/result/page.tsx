@@ -47,7 +47,7 @@ export default function ResultPage() {
     }
 
     saveResponses()
-  }, [isComplete, coordinates, responses, isSaved])
+  }, [isComplete, coordinates, responses, isSaved, router])
 
   if (!isComplete || coordinates.length === 0) {
     return null

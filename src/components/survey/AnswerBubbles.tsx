@@ -60,7 +60,7 @@ export default function AnswerBubbles({ answers, selectedAnswerId, onSelect }: A
   const handleSelect = (answer: Answer) => {
     // Toggle selection - if same answer is clicked, deselect it
     if (selectedAnswerId === answer.id) {
-      onSelect(null as any)
+      onSelect(answer)
     } else {
       onSelect(answer)
     }
@@ -78,7 +78,7 @@ export default function AnswerBubbles({ answers, selectedAnswerId, onSelect }: A
         }}
       >
         <div className="flex space-x-6 pl-[max(16px,4vw)] pr-[calc(50vw+16px)]">
-          {answers.map((answer, index) => {
+          {answers.map((answer) => {
             const isSelected = selectedAnswerId === answer.id
 
             return (

@@ -19,7 +19,7 @@ export async function GET() {
     }
 
     // Test if responses table exists
-    const { data: responseTest, error: responseError } = await supabase
+    const { error: responseError } = await supabase
       .from('responses')
       .select('*')
       .limit(1)
