@@ -3,87 +3,63 @@
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 
+const LetterByLetterReveal = ({ text, delay = 0 }: { text: string; delay?: number }) => {
+  const letters = text.split('')
+
+  return (
+    <span>
+      {letters.map((letter, index) => (
+        <motion.span
+          key={index}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{
+            duration: 0.05,
+            delay: delay + index * 0.02
+          }}
+        >
+          {letter}
+        </motion.span>
+      ))}
+    </span>
+  )
+}
+
 export default function IntroPage() {
   return (
-    <div className="min-h-screen bg-[#19243c] flex items-center justify-center relative overflow-hidden">
-      <div className="w-full max-w-[393px] h-screen max-h-[704px] relative mx-auto">
-        {/* Decorative circles */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="absolute top-[485px] left-[335px] w-[50px] h-[50px] bg-[#d9d9d9] rounded-full"
-        />
-        <motion.div
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="absolute top-[421px] left-[22px] w-[50px] h-[50px] bg-[#d9d9d9] rounded-full"
-        />
-        <motion.div
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="absolute top-[196px] left-[230px] w-[50px] h-[50px] bg-[#d9d9d9] rounded-full rotate-180"
-        />
+    <div className="min-h-screen bg-[#0C1C3C] flex flex-col items-center justify-center">
+      <div className="w-full text-center text-white space-y-8 px-4">
+        <div className="space-y-6">
+          <motion.h2
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            className="text-3xl font-semibold"
+          >표류 프로젝트에<br />오신 것을 환영합니다</motion.h2>
 
-        {/* Header info */}
-        <div className="absolute top-8 left-10 font-light text-white text-[8px] leading-[22px]">
-          November
-        </div>
-        <div className="absolute top-8 left-48 font-light text-white text-[8px] text-center leading-[22px]">
-          01
-        </div>
-        <div className="absolute top-8 right-[27px] font-light text-white text-[8px] text-right leading-[22px]">
-          2025
+          <div className="text-white space-y-4 text-base leading-relaxed font-medium">
+            <p>
+              <LetterByLetterReveal text="이곳에서 당신은 몇 개의 질문에 답하게 됩니다." delay={0.8} />
+            </p>
+            <p>
+              <LetterByLetterReveal text="각 답변은 고유한 좌표가 되어" delay={1.6} />
+              <br />
+              <LetterByLetterReveal text="당신만의 그래프를 그려나갈 것입니다." delay={2.15} />
+            </p>
+            <p>
+              <LetterByLetterReveal text="모든 참여자들의 흔적이 모여" delay={2.95} />
+              <br />
+              <LetterByLetterReveal text="거대한 성운을 이루게 됩니다." delay={3.5} />
+            </p>
+          </div>
         </div>
 
-        {/* Main title */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="absolute top-[125px] left-[39px] font-semibold text-4xl text-white leading-[22px]"
+        <Link
+          href="/survey"
+          className="inline-block bg-white/10 hover:bg-white/20 border border-white/30 px-8 py-3 rounded-full text-white font-semibold transition-all duration-300 hover:scale-105"
         >
-          표류
-        </motion.h1>
-
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="absolute top-[169px] left-[39px] font-light text-xl text-white leading-[22px]"
-        >
-          당신만의 표류의 흔적을 남겨보세요
-        </motion.p>
-
-        {/* Enter button */}
-        <Link href="/survey">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="absolute top-[555px] left-[235px] w-[118px] h-10 bg-[#21304d] rounded-[20px] flex items-center justify-center cursor-pointer"
-          >
-            <span className="font-light text-base text-white text-center leading-[22px]">
-              입장하기
-            </span>
-          </motion.div>
+          시작하기 →
         </Link>
-
-        {/* Footer info */}
-        <div className="absolute bottom-[54px] left-10 font-light text-white text-[8px] leading-[22px]">
-          RUDIMENT
-        </div>
-        <div className="absolute bottom-[54px] left-[177px] font-light text-white text-[8px] text-center leading-[22px]">
-          Artist: HELI
-        </div>
-        <div className="absolute bottom-[54px] right-[27px] font-light text-white text-[8px] text-right leading-[22px]">
-          BEMORE
-        </div>
       </div>
     </div>
   )
