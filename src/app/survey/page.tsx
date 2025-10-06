@@ -72,49 +72,51 @@ export default function SurveyPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0C1C3C] relative overflow-hidden">
-      <FloatingElements />
+    <div className="min-h-screen bg-black flex items-center justify-center relative overflow-hidden">
+      <div className="w-[500px] h-[911px] bg-[#0C1C3C] relative overflow-hidden">
+        <FloatingElements />
 
-      {/* Content */}
-      <div className="relative z-10 flex flex-col min-h-screen">
-        {/* Question Section */}
-        <div className="flex-1 flex items-center justify-center">
-          <div className="w-full space-y-12 px-4">
-            <QuestionCard
-              question={currentQuestion.text}
-              questionNumber={currentQuestionIndex + 1}
-              totalQuestions={totalQuestions}
+        {/* Content */}
+        <div className="relative z-10 flex flex-col h-full">
+          {/* Question Section */}
+          <div className="flex-1 flex items-center justify-center">
+            <div className="w-full space-y-12 px-8">
+              <QuestionCard
+                question={currentQuestion.text}
+                questionNumber={currentQuestionIndex + 1}
+                totalQuestions={totalQuestions}
+              />
+            </div>
+          </div>
+
+          {/* Coordinate Visualization Area */}
+          <div className="w-full h-[375px] mb-12 relative z-10">
+            <CanvasGraph
+              coordinates={coordinates}
+              animateNewPoint={isAnimating}
+              className=""
+            />
+          </div>
+
+          {/* Answer Section */}
+          <div className="pb-32 relative z-20">
+            <AnswerBubbles
+              answers={currentQuestion.answers}
+              selectedAnswerId={selectedAnswer?.id || null}
+              onSelect={handleAnswerSelect}
             />
           </div>
         </div>
 
-        {/* Coordinate Visualization Area */}
-        <div className="w-full h-[min(375px,80vw)] mb-12 relative z-10">
-          <CanvasGraph
-            coordinates={coordinates}
-            animateNewPoint={isAnimating}
-            className=""
-          />
-        </div>
-
-        {/* Answer Section */}
-        <div className="pb-32 relative z-20">
-          <AnswerBubbles
-            answers={currentQuestion.answers}
-            selectedAnswerId={selectedAnswer?.id || null}
-            onSelect={handleAnswerSelect}
-          />
-        </div>
+        {/* Flow Button */}
+        <FlowButton
+          onClick={handleFlow}
+          disabled={!selectedAnswer}
+          isLoading={isAnimating}
+        >
+          흘러가기 →
+        </FlowButton>
       </div>
-
-      {/* Flow Button */}
-      <FlowButton
-        onClick={handleFlow}
-        disabled={!selectedAnswer}
-        isLoading={isAnimating}
-      >
-        흘러가기 →
-      </FlowButton>
     </div>
   )
 }

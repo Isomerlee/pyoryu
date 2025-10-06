@@ -65,64 +65,66 @@ export default function ResultPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0C1C3C] flex flex-col items-center justify-center relative overflow-hidden">
-      <FloatingElements />
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="w-full text-center text-white space-y-8 relative z-10 px-4"
-      >
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="space-y-2"
-        >
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold">
-            당신의 표류의 흔적입니다
-          </h2>
-          <p className="text-gray-400 text-sm font-medium">
-            {coordinates.length}개의 점이 연결되었습니다
-          </p>
-        </motion.div>
+    <div className="min-h-screen bg-black flex items-center justify-center relative overflow-hidden">
+      <div className="w-[500px] h-[911px] bg-[#0C1C3C] flex flex-col items-center justify-center relative overflow-hidden">
+        <FloatingElements />
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="w-full max-w-md mx-auto relative"
-        >
-          <div className="relative aspect-square">
-            <CanvasGraph
-              coordinates={coordinates}
-              className=""
-            />
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="space-y-4"
+          transition={{ duration: 0.8 }}
+          className="w-full text-center text-white space-y-8 relative z-10 px-12"
         >
-          <button
-            onClick={handleSaveTrace}
-            className="block w-full bg-white/10 hover:bg-white/20 border border-white/30 px-6 py-3 rounded-full text-white font-semibold transition-all duration-300 hover:scale-105"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="space-y-2"
           >
-            나의 흔적 저장하기
-          </button>
+            <h2 className="text-[38px] font-semibold">
+              당신의 표류의 흔적입니다
+            </h2>
+            <p className="text-gray-400 text-[16px] font-medium">
+              {coordinates.length}개의 점이 연결되었습니다
+            </p>
+          </motion.div>
 
-          <Link
-            href="/archive"
-            className="block w-full bg-white/10 hover:bg-white/20 border border-white/30 px-6 py-3 rounded-full text-white font-semibold transition-all duration-300 hover:scale-105"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="w-full mx-auto relative"
           >
-            다른 이들의 흔적 보기
-          </Link>
+            <div className="relative aspect-square">
+              <CanvasGraph
+                coordinates={coordinates}
+                className=""
+              />
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+            className="space-y-4"
+          >
+            <button
+              onClick={handleSaveTrace}
+              className="block w-full bg-white/10 hover:bg-white/20 border border-white/30 px-8 py-4 rounded-full text-white text-[18px] font-semibold transition-all duration-300 hover:scale-105"
+            >
+              나의 흔적 저장하기
+            </button>
+
+            <Link
+              href="/archive"
+              className="block w-full bg-white/10 hover:bg-white/20 border border-white/30 px-8 py-4 rounded-full text-white text-[18px] font-semibold transition-all duration-300 hover:scale-105"
+            >
+              다른 이들의 흔적 보기
+            </Link>
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
     </div>
   )
 }
