@@ -151,7 +151,7 @@ export default function ArchivePage() {
                 reset()
                 router.push('/')
               }}
-              className="w-[315px] h-[50px] bg-[#21304d] rounded-[18.25px] text-white text-base font-light transition-transform hover:scale-105 active:scale-95 mx-auto block"
+              className="w-[315px] h-[50px] bg-[#21304d] rounded-[18.25px] text-white text-base font-light transition-transform hover:scale-110 active:scale-95 mx-auto block"
             >
               ← 처음으로 돌아가기
             </button>

@@ -111,14 +111,14 @@ export default function ResultPage() {
           >
             <button
               onClick={handleSaveTrace}
-              className="w-[315px] h-[50px] bg-[#21304d] rounded-[18.25px] text-white text-base font-light transition-transform hover:scale-105 active:scale-95 mx-auto block"
+              className="w-[315px] h-[50px] bg-[#21304d] rounded-[18.25px] text-white text-base font-light transition-transform hover:scale-110 active:scale-95 mx-auto block"
             >
               나의 흔적 저장하기
             </button>
 
             <Link
               href="/archive"
-              className="w-[315px] h-[50px] bg-[#21304d] rounded-[18.25px] text-white text-base font-light transition-transform hover:scale-105 active:scale-95 mx-auto flex items-center justify-center"
+              className="w-[315px] h-[50px] bg-[#21304d] rounded-[18.25px] text-white text-base font-light transition-transform hover:scale-110 active:scale-95 mx-auto flex items-center justify-center"
             >
               다른 이들의 흔적 보기
             </Link>
