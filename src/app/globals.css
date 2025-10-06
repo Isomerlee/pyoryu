@@ -3,7 +3,6 @@
 :root {
   --background: #000000;
   --foreground: #ffffff;
-  --app-height: 100vh;
 }
 
 @theme inline {
@@ -23,8 +22,6 @@
 html {
   background: #000000;
   overflow: hidden;
-  height: 100vh;
-  height: var(--app-height);
 }
 
 body {
@@ -32,8 +29,6 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   overflow: hidden;
-  height: 100vh;
-  height: var(--app-height);
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;

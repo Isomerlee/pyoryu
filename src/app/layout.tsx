@@ -47,29 +47,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              function setAppHeight() {
-                const vh = window.innerHeight * 0.01;
-                document.documentElement.style.setProperty('--app-height', window.innerHeight + 'px');
-              }
-              setAppHeight();
-              window.addEventListener('resize', setAppHeight);
-              window.addEventListener('orientationchange', setAppHeight);
-            `,
-          }}
-        />
-      </head>
       <body
         className={`${pretendard.variable} ${pretendardMono.variable} antialiased`}
       >
-        <div className="w-full h-screen bg-black flex items-center justify-center" style={{ height: 'var(--app-height)' }}>
-          <div className="w-full h-full bg-[#0C1C3C] relative overflow-hidden" style={{ maxWidth: 'min(100vw, calc(var(--app-height) * 9 / 16))' }}>
-            {children}
-          </div>
-        </div>
+        {children}
       </body>
     </html>
   );
