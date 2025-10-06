@@ -15,7 +15,7 @@ const LetterByLetterReveal = ({ text, delay = 0 }: { text: string; delay?: numbe
           animate={{ opacity: 1 }}
           transition={{
             duration: 0.05,
-            delay: delay + index * 0.03
+            delay: delay + index * 0.02
           }}
         >
           {letter}
@@ -44,12 +44,12 @@ export default function IntroPage() {
             <p>
               <LetterByLetterReveal text="각 답변은 고유한 좌표가 되어" delay={1.6} />
               <br />
-              <LetterByLetterReveal text="당신만의 그래프를 그려나갈 것입니다." delay={2.25} />
+              <LetterByLetterReveal text="당신만의 그래프를 그려나갈 것입니다." delay={2.15} />
             </p>
             <p>
-              <LetterByLetterReveal text="모든 참여자들의 흔적이 모여" delay={3.7} />
+              <LetterByLetterReveal text="모든 참여자들의 흔적이 모여" delay={2.95} />
               <br />
-              <LetterByLetterReveal text="거대한 성운을 이루게 됩니다." delay={4.35} />
+              <LetterByLetterReveal text="거대한 성운을 이루게 됩니다." delay={3.5} />
             </p>
           </div>
         </div>
