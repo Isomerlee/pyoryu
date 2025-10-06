@@ -15,7 +15,7 @@ export default function CoverPage() {
         <RotatingCircles initialRotation={0} />
 
         {/* Main title */}
-        <h1 className="absolute top-[180px] left-[58px] font-semibold text-[64px] text-white leading-[22px] mix-blend-difference">
+        <h1 className="absolute top-[180px] left-[58px] font-semibold text-[64px] text-white leading-[22px]">
           <LetterReveal
             text="표류"
             delay={300}
@@ -26,7 +26,7 @@ export default function CoverPage() {
 
         {/* Subtitle */}
         {showSubtitle && (
-          <p className="absolute top-[248px] left-[58px] font-light text-2xl text-white leading-normal mix-blend-difference">
+          <p className="absolute top-[248px] left-[58px] font-light text-2xl text-white leading-normal">
             <LetterReveal
               text="당신만의 표류의 흔적을
 남겨보세요"
@@ -39,24 +39,24 @@ export default function CoverPage() {
         {/* Metadata container */}
         <div className="absolute top-[33px] left-[60px] w-[393px] h-[845px]">
           {/* Header info */}
-          <div className="absolute top-0 left-0 font-light text-white text-[11px] leading-[22px] mix-blend-difference">
+          <div className="absolute top-0 left-0 font-light text-white text-[11px] leading-[22px]">
             November
           </div>
-          <div className="absolute top-0 left-[183px] font-light text-white text-[11px] text-center leading-[22px] mix-blend-difference">
+          <div className="absolute top-0 left-[183px] font-light text-white text-[11px] text-center leading-[22px]">
             01
           </div>
-          <div className="absolute top-0 left-[355px] font-light text-white text-[11px] text-right leading-[22px] mix-blend-difference">
+          <div className="absolute top-0 left-[355px] font-light text-white text-[11px] text-right leading-[22px]">
             2025
           </div>
 
           {/* Footer info */}
-          <div className="absolute top-[823px] left-px font-light text-white text-[11px] leading-[22px] mix-blend-difference">
+          <div className="absolute top-[823px] left-px font-light text-white text-[11px] leading-[22px]">
             RUDIMENT
           </div>
-          <div className="absolute top-[823px] left-[162px] font-light text-white text-[11px] text-center leading-[22px] mix-blend-difference">
+          <div className="absolute top-[823px] left-[162px] font-light text-white text-[11px] text-center leading-[22px]">
             Artist: HELI
           </div>
-          <div className="absolute top-[823px] left-[337px] font-light text-white text-[11px] text-right leading-[22px] mix-blend-difference">
+          <div className="absolute top-[823px] left-[337px] font-light text-white text-[11px] text-right leading-[22px]">
             BEMORE
           </div>
         </div>

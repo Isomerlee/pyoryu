@@ -38,7 +38,7 @@ export default function IntroPage() {
             {headerData.map((item, index) => (
               <div
                 key={index}
-                className={`absolute top-0 ${item.position} font-light text-white text-[11px] ${item.align === "center" ? "text-center" : item.align === "right" ? "text-right" : ""} tracking-[0] leading-[22px] whitespace-nowrap mix-blend-difference`}
+                className={`absolute top-0 ${item.position} font-light text-white text-[11px] ${item.align === "center" ? "text-center" : item.align === "right" ? "text-right" : ""} tracking-[0] leading-[22px] whitespace-nowrap`}
               >
                 {item.text}
               </div>
@@ -48,7 +48,7 @@ export default function IntroPage() {
             {footerData.map((item, index) => (
               <div
                 key={index}
-                className={`absolute top-0 ${item.position} font-light text-white text-[11px] ${item.align === "center" ? "text-center" : item.align === "right" ? "text-right" : ""} tracking-[0] leading-[22px] whitespace-nowrap mix-blend-difference`}
+                className={`absolute top-0 ${item.position} font-light text-white text-[11px] ${item.align === "center" ? "text-center" : item.align === "right" ? "text-right" : ""} tracking-[0] leading-[22px] whitespace-nowrap`}
               >
                 {item.text}
               </div>
@@ -58,7 +58,7 @@ export default function IntroPage() {
 
         {/* Main content */}
         <main className="absolute top-48 left-[59px] w-[382px]">
-          <h1 className="font-semibold text-2xl leading-[22px] whitespace-pre-wrap text-white tracking-[0] mb-[51px] mix-blend-difference">
+          <h1 className="font-semibold text-2xl leading-[22px] whitespace-pre-wrap text-white tracking-[0] mb-[51px]">
             <LetterReveal
               text="표류 프로젝트에
 오신 것을 환영합니다"
@@ -67,7 +67,7 @@ export default function IntroPage() {
             />
           </h1>
 
-          <p className="font-light text-base leading-[22px] text-white tracking-[0] whitespace-pre-wrap mix-blend-difference">
+          <p className="font-light text-base leading-[22px] text-white tracking-[0] whitespace-pre-wrap">
             <LetterReveal
               text="이곳에서 당신은 몇 개의 질문에 답하게 됩니다.
 
