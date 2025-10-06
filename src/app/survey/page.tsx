@@ -73,25 +73,37 @@ export default function SurveyPage() {
       <div className="w-[500px] h-[911px] bg-[#141e33] relative overflow-hidden">
         <FloatingElements />
 
-        {/* Progress indicator */}
+        {/* Question Section */}
+        <h1 className="absolute top-[152px] left-1/2 -translate-x-1/2 font-semibold text-2xl leading-[32px] text-white text-center tracking-[0] max-w-[400px] px-4">
+          {currentQuestion.text}
+        </h1>
+
+        {/* Progress indicator - Background line */}
         <div className="absolute top-[213px] left-[60px] w-[380px] h-px">
           <svg width="380" height="1" viewBox="0 0 380 1" fill="none" xmlns="http://www.w3.org/2000/svg">
             <line x1="0" y1="0.5" x2="380" y2="0.5" stroke="white" strokeOpacity="0.3" />
           </svg>
         </div>
-        <div className="absolute top-[211px] left-[60px]" style={{ width: `${(currentQuestionIndex / (totalQuestions - 1)) * 58}px` }}>
-          <svg width="58" height="3" viewBox="0 0 58 3" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+        {/* Progress indicator - Active line */}
+        <div
+          className="absolute top-[211px] left-[60px] transition-all duration-300"
+          style={{ width: `${Math.min(58, (currentQuestionIndex / Math.max(totalQuestions - 1, 1)) * 380)}px` }}
+        >
+          <svg
+            width={Math.min(58, (currentQuestionIndex / Math.max(totalQuestions - 1, 1)) * 380)}
+            height="3"
+            viewBox="0 0 58 3"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="none"
+          >
             <line x1="0" y1="1.5" x2="58" y2="1.5" stroke="white" strokeWidth="3" />
           </svg>
         </div>
 
-        {/* Question Section */}
-        <h1 className="absolute top-[152px] left-1/2 -translate-x-1/2 font-semibold text-2xl leading-[22px] text-white text-center tracking-[0] max-w-[400px] px-4">
-          {currentQuestion.text}
-        </h1>
-
         {/* Coordinate Visualization Area */}
-        <div className="absolute top-[250px] left-0 w-full h-[375px]">
+        <div className="absolute top-[250px] left-0 w-full h-[400px]">
           <CanvasGraph
             coordinates={coordinates}
             animateNewPoint={isAnimating}
@@ -99,21 +111,24 @@ export default function SurveyPage() {
           />
         </div>
 
-        {/* Answer Section */}
-        <div className="absolute top-[697px] left-0 w-full h-[79px] overflow-x-auto scrollbar-hide">
-          <div className="flex gap-4 px-[93px]">
-            {currentQuestion.answers.map((answer) => (
+        {/* Answer Section - Horizontal scrollable */}
+        <div className="absolute top-[697px] left-0 w-full h-[79px] overflow-x-auto overflow-y-hidden scrollbar-hide">
+          <div className="flex gap-4 px-[93px] h-full">
+            {currentQuestion.answers.map((answer, index) => (
               <button
                 key={answer.id}
                 onClick={() => handleAnswerSelect(answer)}
-                className={`min-w-[315px] h-[79px] bg-[#182239] rounded-[40px] border-[0.5px] border-solid transition-all ${
+                className={`flex-shrink-0 w-[315px] h-[79px] bg-[#182239] rounded-[40px] border-[0.5px] border-solid transition-all duration-200 ${
                   selectedAnswer?.id === answer.id
                     ? 'border-white scale-105'
-                    : 'border-white/50'
+                    : 'border-white'
                 }`}
+                style={{
+                  marginLeft: index === 0 ? '0' : undefined
+                }}
                 aria-label={`${answer.text} 선택`}
               >
-                <span className="font-medium text-2xl leading-[20.1px] text-white text-center tracking-[0]">
+                <span className="w-full h-full flex items-center justify-center font-medium text-2xl leading-[20.1px] text-white text-center tracking-[0]">
                   {answer.text}
                 </span>
               </button>
