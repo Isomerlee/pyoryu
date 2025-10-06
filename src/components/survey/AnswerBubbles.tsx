@@ -13,6 +13,29 @@ export default function AnswerBubbles({ answers, selectedAnswerId, onSelect }: A
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const buttonRefs = useRef<{ [key: string]: HTMLButtonElement | null }>({})
 
+  // Center first button when questions change
+  useEffect(() => {
+    if (scrollContainerRef.current && answers.length > 0) {
+      const container = scrollContainerRef.current
+      const firstButton = buttonRefs.current[answers[0].id]
+
+      if (firstButton) {
+        const containerWidth = container.offsetWidth
+        const buttonLeft = firstButton.offsetLeft
+        const buttonWidth = firstButton.offsetWidth
+
+        // Calculate scroll position to center the first button
+        const scrollPosition = buttonLeft - (containerWidth / 2) + (buttonWidth / 2)
+
+        container.scrollTo({
+          left: scrollPosition,
+          behavior: 'smooth'
+        })
+      }
+    }
+  }, [answers])
+
+  // Center selected button
   useEffect(() => {
     if (selectedAnswerId && scrollContainerRef.current && buttonRefs.current[selectedAnswerId]) {
       const container = scrollContainerRef.current
