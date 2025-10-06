@@ -5,8 +5,8 @@ import { motion } from 'framer-motion'
 
 export default function CoverPage() {
   return (
-    <div className="min-h-screen bg-[#19243c] flex items-center justify-center relative overflow-hidden px-4">
-      <div className="w-full max-w-[393px] aspect-[9/16] relative">
+    <div className="min-h-screen bg-[#19243c] flex items-center justify-center relative overflow-hidden">
+      <div className="w-full h-screen relative">
         {/* Decorative circles */}
         <motion.div
           initial={{ opacity: 0, scale: 0 }}
