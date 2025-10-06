@@ -66,7 +66,7 @@ export default function ResultPage() {
 
   return (
     <div className="min-h-screen bg-black flex items-center justify-center relative overflow-hidden">
-      <div className="w-[500px] h-[911px] bg-[#0C1C3C] flex flex-col items-center justify-center relative overflow-hidden">
+      <div className="w-[500px] h-[911px] bg-[#141e33] flex flex-col items-center justify-center relative overflow-hidden">
         <FloatingElements />
 
         <motion.div
@@ -81,10 +81,10 @@ export default function ResultPage() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="space-y-2"
           >
-            <h2 className="text-[38px] font-semibold">
+            <h2 className="text-2xl font-semibold">
               당신의 표류의 흔적입니다
             </h2>
-            <p className="text-gray-400 text-[16px] font-medium">
+            <p className="text-white/60 text-base font-light">
               {coordinates.length}개의 점이 연결되었습니다
             </p>
           </motion.div>
@@ -111,14 +111,14 @@ export default function ResultPage() {
           >
             <button
               onClick={handleSaveTrace}
-              className="block w-full bg-white/10 hover:bg-white/20 border border-white/30 px-8 py-4 rounded-full text-white text-[18px] font-semibold transition-all duration-300 hover:scale-105"
+              className="w-[315px] h-[50px] bg-[#21304d] rounded-[18.25px] text-white text-base font-light transition-transform hover:scale-105 active:scale-95 mx-auto block"
             >
               나의 흔적 저장하기
             </button>
 
             <Link
               href="/archive"
-              className="block w-full bg-white/10 hover:bg-white/20 border border-white/30 px-8 py-4 rounded-full text-white text-[18px] font-semibold transition-all duration-300 hover:scale-105"
+              className="w-[315px] h-[50px] bg-[#21304d] rounded-[18.25px] text-white text-base font-light transition-transform hover:scale-105 active:scale-95 mx-auto flex items-center justify-center"
             >
               다른 이들의 흔적 보기
             </Link>

@@ -6,9 +6,6 @@ import { useSurveyStore } from '@/store/survey'
 import { getQuestionByIndex, getTotalQuestions } from '@/lib/survey-data'
 import { Answer } from '@/types'
 import CanvasGraph from '@/components/canvas/CanvasGraph'
-import QuestionCard from '@/components/survey/QuestionCard'
-import AnswerBubbles from '@/components/survey/AnswerBubbles'
-import FlowButton from '@/components/survey/FlowButton'
 import FloatingElements from '@/components/animations/FloatingElements'
 
 export default function SurveyPage() {
@@ -73,49 +70,69 @@ export default function SurveyPage() {
 
   return (
     <div className="min-h-screen bg-black flex items-center justify-center relative overflow-hidden">
-      <div className="w-[500px] h-[911px] bg-[#0C1C3C] relative overflow-hidden">
+      <div className="w-[500px] h-[911px] bg-[#141e33] relative overflow-hidden">
         <FloatingElements />
 
-        {/* Content */}
-        <div className="relative z-10 flex flex-col h-full">
-          {/* Question Section */}
-          <div className="flex-1 flex items-center justify-center">
-            <div className="w-full space-y-12 px-8">
-              <QuestionCard
-                question={currentQuestion.text}
-                questionNumber={currentQuestionIndex + 1}
-                totalQuestions={totalQuestions}
-              />
-            </div>
-          </div>
+        {/* Progress indicator */}
+        <div className="absolute top-[213px] left-[60px] w-[380px] h-px">
+          <svg width="380" height="1" viewBox="0 0 380 1" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0" y1="0.5" x2="380" y2="0.5" stroke="white" strokeOpacity="0.3" />
+          </svg>
+        </div>
+        <div className="absolute top-[211px] left-[60px]" style={{ width: `${(currentQuestionIndex / (totalQuestions - 1)) * 58}px` }}>
+          <svg width="58" height="3" viewBox="0 0 58 3" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0" y1="1.5" x2="58" y2="1.5" stroke="white" strokeWidth="3" />
+          </svg>
+        </div>
 
-          {/* Coordinate Visualization Area */}
-          <div className="w-full h-[375px] mb-12 relative z-10">
-            <CanvasGraph
-              coordinates={coordinates}
-              animateNewPoint={isAnimating}
-              className=""
-            />
-          </div>
+        {/* Question Section */}
+        <h1 className="absolute top-[152px] left-1/2 -translate-x-1/2 font-semibold text-2xl leading-[22px] text-white text-center tracking-[0] max-w-[400px] px-4">
+          {currentQuestion.text}
+        </h1>
 
-          {/* Answer Section */}
-          <div className="pb-32 relative z-20">
-            <AnswerBubbles
-              answers={currentQuestion.answers}
-              selectedAnswerId={selectedAnswer?.id || null}
-              onSelect={handleAnswerSelect}
-            />
+        {/* Coordinate Visualization Area */}
+        <div className="absolute top-[250px] left-0 w-full h-[375px]">
+          <CanvasGraph
+            coordinates={coordinates}
+            animateNewPoint={isAnimating}
+            className=""
+          />
+        </div>
+
+        {/* Answer Section */}
+        <div className="absolute top-[697px] left-0 w-full h-[79px] overflow-x-auto scrollbar-hide">
+          <div className="flex gap-4 px-[93px]">
+            {currentQuestion.answers.map((answer) => (
+              <button
+                key={answer.id}
+                onClick={() => handleAnswerSelect(answer)}
+                className={`min-w-[315px] h-[79px] bg-[#182239] rounded-[40px] border-[0.5px] border-solid transition-all ${
+                  selectedAnswer?.id === answer.id
+                    ? 'border-white scale-105'
+                    : 'border-white/50'
+                }`}
+                aria-label={`${answer.text} 선택`}
+              >
+                <span className="font-medium text-2xl leading-[20.1px] text-white text-center tracking-[0]">
+                  {answer.text}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
 
         {/* Flow Button */}
-        <FlowButton
+        <button
           onClick={handleFlow}
-          disabled={!selectedAnswer}
-          isLoading={isAnimating}
+          disabled={!selectedAnswer || isAnimating}
+          className="absolute top-[821px] left-[293px] w-[149px] h-[50px] disabled:opacity-50 disabled:cursor-not-allowed"
+          aria-label="흘러가기"
         >
-          흘러가기 →
-        </FlowButton>
+          <div className="w-[147px] h-[50px] bg-[#21304d] rounded-[18.25px] absolute top-0 left-0 transition-transform hover:scale-105 active:scale-95" />
+          <span className="absolute top-3.5 left-3.5 w-[119px] h-[22px] font-light text-base leading-[20.1px] whitespace-nowrap flex items-center justify-center text-white text-center tracking-[0]">
+            {isAnimating ? '처리중...' : '흘러가기'}
+          </span>
+        </button>
       </div>
     </div>
   )
