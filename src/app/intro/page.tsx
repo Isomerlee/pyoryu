@@ -38,7 +38,7 @@ export default function IntroPage() {
             {headerData.map((item, index) => (
               <div
                 key={index}
-                className={`absolute top-0 ${item.position} font-light text-white text-[11px] ${item.align === "center" ? "text-center" : item.align === "right" ? "text-right" : ""} tracking-[0] leading-[22px] whitespace-nowrap`}
+                className={`absolute top-0 ${item.position} font-light text-white text-[11px] ${item.align === "center" ? "text-center" : item.align === "right" ? "text-right" : ""} tracking-[0] leading-[22px] whitespace-nowrap mix-blend-difference`}
               >
                 {item.text}
               </div>
@@ -48,7 +48,7 @@ export default function IntroPage() {
             {footerData.map((item, index) => (
               <div
                 key={index}
-                className={`absolute top-0 ${item.position} font-light text-white text-[11px] ${item.align === "center" ? "text-center" : item.align === "right" ? "text-right" : ""} tracking-[0] leading-[22px] whitespace-nowrap`}
+                className={`absolute top-0 ${item.position} font-light text-white text-[11px] ${item.align === "center" ? "text-center" : item.align === "right" ? "text-right" : ""} tracking-[0] leading-[22px] whitespace-nowrap mix-blend-difference`}
               >
                 {item.text}
               </div>
@@ -58,20 +58,23 @@ export default function IntroPage() {
 
         {/* Main content */}
         <main className="absolute top-48 left-[59px] w-[382px]">
-          <h1 className="font-semibold text-2xl leading-[22px] whitespace-nowrap text-white tracking-[0] mb-[51px]">
+          <h1 className="font-semibold text-2xl leading-[22px] whitespace-pre-wrap text-white tracking-[0] mb-[51px] mix-blend-difference">
             <LetterReveal
-              text="표류 프로젝트에 오신 것을 환영합니다"
+              text="표류 프로젝트에
+오신 것을 환영합니다"
               delay={300}
               speed={50}
             />
           </h1>
 
-          <p className="font-light text-base leading-[22px] text-white tracking-[0]">
+          <p className="font-light text-base leading-[22px] text-white tracking-[0] whitespace-pre-wrap mix-blend-difference">
             <LetterReveal
               text="이곳에서 당신은 몇 개의 질문에 답하게 됩니다.
 
+
 각 답변은 고유한 좌표가 되어
 당신만의 그래프를 그려나갈 것입니다.
+
 
 모든 참여자들의 흔적이 모여
 거대한 성운을 이루게 됩니다."
@@ -84,7 +87,7 @@ export default function IntroPage() {
         {/* Start button */}
         <Link href="/survey">
           <div className="absolute top-[737px] left-[293px] w-[149px] h-[50px] cursor-pointer group">
-            <div className="absolute top-px left-px w-[147px] h-[50px] bg-[#21304d] rounded-[18.25px] transition-transform group-hover:scale-110 group-active:scale-95" />
+            <div className="absolute top-px left-px w-[147px] h-[50px] bg-[#21304d] rounded-[18.25px] transition-all duration-300 group-hover:scale-110 group-hover:brightness-125 group-active:scale-95" />
             <div className="absolute top-3.5 left-3.5 w-[119px] h-[22px] flex items-center justify-center font-light text-base text-white text-center leading-[20.1px]">
               시작하기
             </div>

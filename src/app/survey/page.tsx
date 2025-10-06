@@ -73,7 +73,7 @@ export default function SurveyPage() {
 
   return (
     <div className="min-h-screen bg-black flex items-center justify-center relative overflow-hidden">
-      <div className="w-[500px] h-[911px] bg-[#0C1C3C] relative overflow-hidden">
+      <div className="w-[500px] h-[911px] bg-[#131e33] relative overflow-hidden">
         <FloatingElements />
 
         {/* Content */}

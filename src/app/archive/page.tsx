@@ -75,7 +75,7 @@ export default function ArchivePage() {
             <p className="text-white/60 font-light text-sm">{error}</p>
             <button
               onClick={() => window.location.reload()}
-              className="w-[149px] h-[50px] bg-[#21304d] rounded-[18.25px] text-white text-base font-light transition-transform hover:scale-105 active:scale-95 mx-auto block"
+              className="w-[149px] h-[50px] bg-[#21304d] rounded-[18.25px] text-white text-base font-light transition-all duration-300 hover:scale-110 hover:brightness-125 active:scale-95 mx-auto block"
             >
               다시 시도
             </button>
@@ -124,13 +124,15 @@ export default function ArchivePage() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="w-full h-[375px] relative"
+            className="w-full h-[375px] relative flex items-center justify-center px-4"
           >
             {archiveData?.coordinates && archiveData.coordinates.length > 0 ? (
-              <NebulaCanvas
-                coordinates={archiveData.coordinates}
-                className=""
-              />
+              <div className="w-full h-full">
+                <NebulaCanvas
+                  coordinates={archiveData.coordinates}
+                  className=""
+                />
+              </div>
             ) : (
               <div className="flex items-center justify-center h-full">
                 <div className="text-center text-white/60">
@@ -151,7 +153,7 @@ export default function ArchivePage() {
                 reset()
                 router.push('/')
               }}
-              className="w-[315px] h-[50px] bg-[#21304d] rounded-[18.25px] text-white text-base font-light transition-transform hover:scale-110 active:scale-95 mx-auto block"
+              className="w-[315px] h-[50px] bg-[#21304d] rounded-[18.25px] text-white text-base font-light transition-all duration-300 hover:scale-110 hover:brightness-125 active:scale-95 mx-auto block"
             >
               ← 처음으로 돌아가기
             </button>

@@ -31,7 +31,7 @@ export default function FlowButton({
             font-semibold text-base
             transition-all duration-300
             pointer-events-auto
-            bg-white/10 hover:bg-white/20 border border-white/30 text-white hover:scale-105 active:scale-95 cursor-pointer
+            bg-white/10 hover:bg-white/20 hover:brightness-125 border border-white/30 text-white hover:scale-110 active:scale-95 cursor-pointer
           `}
         >
           {isLoading ? (
