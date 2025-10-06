@@ -58,23 +58,20 @@ export default function IntroPage() {
 
         {/* Main content */}
         <main className="absolute top-48 left-[59px] w-[382px]">
-          <h1 className="font-semibold text-2xl leading-[22px] whitespace-pre-wrap text-white tracking-[0] mb-[51px]">
+          <h1 className="font-semibold text-2xl leading-[22px] whitespace-nowrap text-white tracking-[0] mb-[51px]">
             <LetterReveal
-              text="표류 프로젝트에
-오신 것을 환영합니다"
+              text="표류 프로젝트에 오신 것을 환영합니다"
               delay={300}
               speed={50}
             />
           </h1>
 
-          <p className="font-light text-base leading-[22px] text-white tracking-[0] whitespace-pre-wrap">
+          <p className="font-light text-base leading-[22px] text-white tracking-[0]">
             <LetterReveal
               text="이곳에서 당신은 몇 개의 질문에 답하게 됩니다.
 
-
 각 답변은 고유한 좌표가 되어
 당신만의 그래프를 그려나갈 것입니다.
-
 
 모든 참여자들의 흔적이 모여
 거대한 성운을 이루게 됩니다."

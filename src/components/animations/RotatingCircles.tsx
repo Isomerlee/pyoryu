@@ -59,7 +59,7 @@ export default function RotatingCircles({ initialRotation = 0 }: RotatingCircles
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
-            className="absolute w-16 h-16 bg-[#d9d9d9] rounded-full"
+            className="absolute w-80 h-80 bg-[#d9d9d9] rounded-[160px]"
             style={{
               left: `${newX}px`,
               top: `${newY}px`,
