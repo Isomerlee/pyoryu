@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0C1C3C;
+  --background: #000000;
   --foreground: #ffffff;
+  --app-height: 100vh;
 }
 
 @theme inline {
@@ -14,15 +15,39 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0C1C3C;
+    --background: #000000;
     --foreground: #ffffff;
   }
 }
 
+html {
+  background: #000000;
+  overflow: hidden;
+  height: 100vh;
+  height: var(--app-height);
+}
+
 body {
-  background: var(--background);
+  background: #000000;
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  height: var(--app-height);
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Hide all scrollbars */
+* {
+  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
