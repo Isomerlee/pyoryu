@@ -10,7 +10,7 @@ import { useSurveyStore } from '@/store/survey'
 import { Coordinate } from '@/types'
 
 interface ArchiveData {
-  coordinates: (Coordinate & { created_at: string })[]
+  coordinates: (Coordinate & { created_at: string; label?: string })[]
   total_points: number
   total_responses: number
 }

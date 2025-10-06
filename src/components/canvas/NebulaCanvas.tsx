@@ -1,16 +1,17 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Coordinate } from '@/types'
 
 interface NebulaCanvasProps {
-  coordinates: (Coordinate & { created_at: string })[]
+  coordinates: (Coordinate & { created_at: string; label?: string })[]
   className?: string
 }
 
 export default function NebulaCanvas({ coordinates, className = '' }: NebulaCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const animationRef = useRef<number | undefined>(undefined)
+  const [hoveredLabel, setHoveredLabel] = useState<{ text: string; x: number; y: number } | null>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -128,11 +129,61 @@ export default function NebulaCanvas({ coordinates, className = '' }: NebulaCanv
     return () => window.removeEventListener('resize', handleResize)
   }, [])
 
+  // Handle mouse move for hover detection
+  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const rect = canvas.getBoundingClientRect()
+    const mouseX = e.clientX - rect.left
+    const mouseY = e.clientY - rect.top
+
+    // Find if mouse is near any point
+    let found = false
+    for (const coord of coordinates) {
+      if (!coord.label) continue
+
+      const x = coord.x * rect.width
+      const y = coord.y * rect.height
+      const distance = Math.sqrt(Math.pow(mouseX - x, 2) + Math.pow(mouseY - y, 2))
+
+      if (distance < 15) { // 15px hover radius
+        setHoveredLabel({ text: coord.label, x: mouseX, y: mouseY })
+        found = true
+        break
+      }
+    }
+
+    if (!found) {
+      setHoveredLabel(null)
+    }
+  }
+
+  const handleMouseLeave = () => {
+    setHoveredLabel(null)
+  }
+
   return (
-    <canvas
-      ref={canvasRef}
-      className={`w-full h-full ${className}`}
-      style={{ background: 'transparent' }}
-    />
+    <div className="relative w-full h-full">
+      <canvas
+        ref={canvasRef}
+        className={`w-full h-full ${className}`}
+        style={{ background: 'transparent' }}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+      />
+      {hoveredLabel && (
+        <div
+          className="absolute pointer-events-none bg-black/80 text-white px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap"
+          style={{
+            left: hoveredLabel.x,
+            top: hoveredLabel.y - 30,
+            transform: 'translateX(-50%)'
+          }}
+        >
+          {hoveredLabel.text}
+        </div>
+      )}
+    </div>
   )
 }

@@ -26,6 +26,7 @@ export interface UserResponse {
   answers: {
     question_id: string
     answer_id: string
+    answerText?: string
     coordinates: {
       x: number
       y: number

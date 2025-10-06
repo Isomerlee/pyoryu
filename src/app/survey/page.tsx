@@ -48,7 +48,7 @@ export default function SurveyPage() {
     setIsAnimating(true)
 
     // Add response to store
-    addResponse(currentQuestion.id, selectedAnswer.id, selectedAnswer.coordinates)
+    addResponse(currentQuestion.id, selectedAnswer.id, selectedAnswer.text, selectedAnswer.coordinates)
     addCoordinate(selectedAnswer.coordinates)
 
     // Wait for animation with automatic progression

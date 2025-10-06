@@ -5,7 +5,7 @@ interface SurveyStore extends SurveyState {
   // Actions
   nextQuestion: () => void
   prevQuestion: () => void
-  addResponse: (questionId: string, answerId: string, coordinates: Coordinate) => void
+  addResponse: (questionId: string, answerId: string, answerText: string, coordinates: Coordinate) => void
   addCoordinate: (coordinate: Coordinate) => void
   reset: () => void
   complete: () => void
@@ -29,13 +29,14 @@ export const useSurveyStore = create<SurveyStore>((set) => ({
       currentQuestionIndex: Math.max(state.currentQuestionIndex - 1, 0)
     })),
 
-  addResponse: (questionId: string, answerId: string, coordinates: Coordinate) =>
+  addResponse: (questionId: string, answerId: string, answerText: string, coordinates: Coordinate) =>
     set((state) => ({
       responses: [
         ...state.responses.filter(r => r.question_id !== questionId),
         {
           question_id: questionId,
           answer_id: answerId,
+          answerText,
           coordinates
         }
       ]

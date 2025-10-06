@@ -7,7 +7,7 @@ export async function GET() {
     // Get all coordinates from all responses
     const { data: responses, error } = await supabase
       .from('responses')
-      .select('coordinates, created_at')
+      .select('coordinates, answers, created_at')
       .order('created_at', { ascending: true })
 
     if (error) {
@@ -15,22 +15,25 @@ export async function GET() {
       return NextResponse.json({ error: 'Failed to fetch archive data' }, { status: 500 })
     }
 
-    // Flatten all coordinates from all responses
-    const allCoordinates: (Coordinate & { created_at: string })[] = []
+    // Flatten all coordinates from all responses with answer text
+    const allCoordinates: (Coordinate & { created_at: string; label?: string })[] = []
 
     responses.forEach((response) => {
-      if (response.coordinates && Array.isArray(response.coordinates)) {
-        response.coordinates.forEach((pgPoint: string) => {
+      if (response.coordinates && Array.isArray(response.coordinates) && response.answers && Array.isArray(response.answers)) {
+        response.coordinates.forEach((pgPoint: string, index: number) => {
           // Parse PostgreSQL POINT format: "(x,y)"
           const match = pgPoint.match(/\(([^,]+),([^)]+)\)/)
           if (match) {
             const x = parseFloat(match[1])
             const y = parseFloat(match[2])
             if (!isNaN(x) && !isNaN(y)) {
+              // Get the corresponding answer for this coordinate
+              const answer = response.answers[index]
               allCoordinates.push({
                 x,
                 y,
-                created_at: response.created_at
+                created_at: response.created_at,
+                label: answer?.answerText || undefined
               })
             }
           }
