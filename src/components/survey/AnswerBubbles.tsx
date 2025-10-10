@@ -68,16 +68,22 @@ export default function AnswerBubbles({ answers, selectedAnswerId, onSelect }: A
 
   return (
     <div className="w-full relative z-20">
-      {/* Horizontal scrollable container */}
+      {/* Horizontal scrollable container - vmin 기반 */}
       <div
         ref={scrollContainerRef}
-        className="overflow-x-auto overflow-y-visible pt-6 pb-4 snap-x snap-mandatory scrollbar-hide"
+        className="overflow-x-auto overflow-y-visible snap-x snap-mandatory scrollbar-hide"
         style={{
+          paddingTop: '3.30vmin', // 24px (pt-6)
+          paddingBottom: '2.20vmin', // 16px (pb-4)
           scrollbarWidth: 'none',
           msOverflowStyle: 'none'
         }}
       >
-        <div className="flex space-x-6 pl-[max(16px,4vw)] pr-[calc(50vw+16px)]">
+        <div className="flex" style={{
+          gap: '3.30vmin', // 24px (space-x-6)
+          paddingLeft: 'max(2.20vmin, 4vw)', // 16px or 4vw
+          paddingRight: 'calc(50vw + 2.20vmin)' // 50vw + 16px
+        }}>
           {answers.map((answer) => {
             const isSelected = selectedAnswerId === answer.id
 
@@ -87,8 +93,8 @@ export default function AnswerBubbles({ answers, selectedAnswerId, onSelect }: A
                 ref={(el) => { buttonRefs.current[answer.id] = el }}
                 onClick={() => handleSelect(answer)}
                 className={`
-                  flex-shrink-0 px-8 py-6 rounded-full border-2 transition-all duration-300
-                  w-[min(280px,75vw)] text-center font-semibold snap-center transform
+                  flex-shrink-0 border-2 transition-all duration-300
+                  text-center font-semibold snap-center transform
                   ${
                     isSelected
                       ? 'bg-white/20 border-white text-white scale-105'
@@ -96,6 +102,15 @@ export default function AnswerBubbles({ answers, selectedAnswerId, onSelect }: A
                   }
                   active:scale-95
                 `}
+                style={{
+                  width: 'min(30.75vmin, 75vw)', // min(280px, 75vw)
+                  paddingLeft: '4.40vmin', // 32px (px-8)
+                  paddingRight: '4.40vmin',
+                  paddingTop: '3.30vmin', // 24px (py-6)
+                  paddingBottom: '3.30vmin',
+                  borderRadius: '999px', // rounded-full
+                  fontSize: '1.76vmin' // 16px
+                }}
               >
                 {answer.text}
               </button>

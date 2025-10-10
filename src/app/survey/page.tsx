@@ -72,51 +72,61 @@ export default function SurveyPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center relative overflow-hidden">
-      <div className="w-[500px] h-[911px] bg-[#131e33] relative overflow-hidden">
-        <FloatingElements />
+    <div className="relative overflow-hidden" style={{
+      width: '54.95vmin', // 500px
+      height: '100vmin', // 911px
+      background: '#131e33'
+    }}>
+      <FloatingElements />
 
-        {/* Content */}
-        <div className="relative z-10 flex flex-col h-full">
-          {/* Question Section */}
-          <div className="flex-1 flex items-center justify-center">
-            <div className="w-full space-y-12 px-8">
-              <QuestionCard
-                question={currentQuestion.text}
-                questionNumber={currentQuestionIndex + 1}
-                totalQuestions={totalQuestions}
-              />
-            </div>
-          </div>
-
-          {/* Coordinate Visualization Area */}
-          <div className="w-full h-[375px] mb-12 relative z-10">
-            <CanvasGraph
-              coordinates={coordinates}
-              animateNewPoint={isAnimating}
-              className=""
-            />
-          </div>
-
-          {/* Answer Section */}
-          <div className="pb-32 relative z-20">
-            <AnswerBubbles
-              answers={currentQuestion.answers}
-              selectedAnswerId={selectedAnswer?.id || null}
-              onSelect={handleAnswerSelect}
+      {/* Content - vmin 기반 레이아웃 */}
+      <div className="relative z-10 flex flex-col h-full">
+        {/* Question Section - vmin 기반 간격 */}
+        <div className="flex-1 flex items-center justify-center">
+          <div className="w-full" style={{
+            paddingLeft: '4.40vmin', // 32px (px-8)
+            paddingRight: '4.40vmin'
+          }}>
+            <QuestionCard
+              question={currentQuestion.text}
+              questionNumber={currentQuestionIndex + 1}
+              totalQuestions={totalQuestions}
             />
           </div>
         </div>
 
-        {/* Flow Button */}
-        <FlowButton
-          onClick={handleFlow}
-          disabled={!selectedAnswer}
-          isLoading={isAnimating}
-        >
-          흘러가기 →
-        </FlowButton>
+        {/* Coordinate Visualization Area - vmin 기반 높이 */}
+        <div className="w-full relative z-10" style={{
+          height: '41.17vmin', // 375px
+          marginBottom: '6.59vmin' // 48px (mb-12)
+        }}>
+          <CanvasGraph
+            coordinates={coordinates}
+            animateNewPoint={isAnimating}
+            className=""
+          />
+        </div>
+
+        {/* Answer Section - vmin 기반 패딩 */}
+        <div className="relative z-20" style={{
+          paddingBottom: '17.58vmin' // 128px (pb-32)
+        }}>
+          <AnswerBubbles
+            answers={currentQuestion.answers}
+            selectedAnswerId={selectedAnswer?.id || null}
+            onSelect={handleAnswerSelect}
+          />
+        </div>
       </div>
+
+      {/* Flow Button */}
+      <FlowButton
+        onClick={handleFlow}
+        disabled={!selectedAnswer}
+        isLoading={isAnimating}
+      >
+        흘러가기 →
+      </FlowButton>
     </div>
   )
 }

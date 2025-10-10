@@ -25,14 +25,17 @@ export default function FlowButton({
           transition={{ duration: 0.3 }}
           onClick={onClick}
           disabled={isLoading}
-          className={`
-            absolute bottom-6 sm:bottom-8 right-4 sm:right-6 z-50
-            px-6 py-3 rounded-full
-            font-semibold text-base
-            transition-all duration-300
-            pointer-events-auto
-            bg-white/10 hover:bg-white/20 hover:brightness-125 border border-white/30 text-white hover:scale-110 active:scale-95 cursor-pointer
-          `}
+          className="absolute z-50 font-semibold transition-all duration-300 pointer-events-auto bg-white/10 hover:bg-white/20 hover:brightness-125 border border-white/30 text-white hover:scale-110 active:scale-95 cursor-pointer"
+          style={{
+            bottom: '3.30vmin', // 24px (bottom-6) to 4.40vmin (32px) (bottom-8)
+            right: '2.20vmin', // 16px (right-4) to 3.30vmin (24px) (right-6)
+            paddingLeft: '3.30vmin', // 24px (px-6)
+            paddingRight: '3.30vmin',
+            paddingTop: '1.65vmin', // 12px (py-3)
+            paddingBottom: '1.65vmin',
+            borderRadius: '999px', // rounded-full
+            fontSize: '1.76vmin' // 16px
+          }}
         >
           {isLoading ? (
             <motion.span

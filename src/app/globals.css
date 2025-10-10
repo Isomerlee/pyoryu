@@ -19,20 +19,38 @@
   }
 }
 
+/* 오버플로우 방지 및 중앙 정렬을 위한 기본 설정 */
 html {
   background: #000000;
-  overflow: hidden;
+  overflow: hidden; /* 스크롤바 생성 방지 */
+  width: 100vw;
+  height: 100vh;
 }
 
 body {
   background: #000000;
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  overflow: hidden;
+  overflow: hidden; /* 모든 오버플로우 방지 */
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
+  /* 메인 콘텐츠 컨테이너를 항상 정중앙에 배치 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* 모든 이미지에 대한 보호 스타일 */
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 이미지 찌그러짐 방지 및 영역 보호 */
 }
 
 /* Hide all scrollbars */
